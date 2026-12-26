@@ -1,0 +1,5 @@
+app/build/
+*.nro
+*.zip
+build-mc/
+build-sys-con/
