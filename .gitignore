@@ -3,3 +3,6 @@ app/build/
 *.zip
 build-mc/
 build-sys-con/
+app/tests/build/
+overlay/build/
+*.ovl

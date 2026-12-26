@@ -1,15 +1,24 @@
+<img src="assets/logo.png" width="128" align="right" alt="Controller Manager logo">
+
 # MissionControl-USB
 
-One SD card package that brings **Bluetooth and wired controllers** to a Nintendo Switch running Atmosphère. It combines modified versions of two existing projects with a small app to manage both:
+One SD card package that brings **Bluetooth and wired controllers** to a Nintendo Switch running Atmosphère. It combines modified versions of two existing projects with an app and an in-game overlay to manage both:
 
 | Part | What it does | Based on |
 |---|---|---|
 | **Mission Control** (background module) | Bluetooth controllers | [ndeadly/MissionControl](https://github.com/ndeadly/MissionControl) |
 | **sys-con** (background module) | Wired USB controllers | [o0Zz/sys-con](https://github.com/o0Zz/sys-con) |
-| **Controller Manager** (`.nro` app) | Pairing, button test, logs, options, turning modules on and off | Written for this package |
+| **Controller Manager** (`.nro` app) | Pairing, controller test, button remapping, options, backups, updates | Written for this package |
+| **Controller Manager** (`.ovl` overlay, optional) | Battery levels and main options without leaving the game | Written for this package, with [libtesla](https://github.com/WerWolv/libtesla) |
+
+![Controller test](assets/test.png)
+
+| Status | Button remapping |
+|---|---|
+| ![Status](assets/status.png) | ![Button remapping](assets/remap.png) |
 
 > [!NOTE]
-> Tested and working on a real console. This is an unofficial build and not every controller model has been tried, so back up your SD card first and keep the [recovery steps](#if-the-console-does-not-boot) at hand. Please report problems here, not to the original projects.
+> The two background modules are the same as in v1.0.0, which is tested and working on a real console. The new app and overlay of v2.0.0 have been tested on a PC but **not on a console yet**. This is an unofficial build, so back up your SD card first and keep the [recovery steps](#if-the-console-does-not-boot) at hand. Please report problems here, not to the original projects.
 
 ## Requirements
 
@@ -20,12 +29,18 @@ One SD card package that brings **Bluetooth and wired controllers** to a Nintend
 ## Installation
 
 1. Back up the `atmosphere` and `config` folders of your SD card.
-2. Download `MissionControl-USB-v1.0.0.zip` from the [latest release](https://github.com/anto-scar/MissionControl-USB/releases/latest).
+2. Download `MissionControl-USB-v2.0.0.zip` from the [releases page](https://github.com/anto-scar/MissionControl-USB/releases).
 3. Extract it to the **root of the SD card**. Merge the folders and overwrite files when asked.
 4. Restart the console.
 5. Open **Controller Manager** from the Homebrew Menu.
 
-If you already use Mission Control or sys-con, this package replaces them. It also overwrites `/config/sys-con/config.ini`, so save your copy if you customised it. Your `/config/MissionControl/missioncontrol.ini` is not touched.
+If you already use Mission Control or sys-con, this package replaces them. Extracting it also overwrites `/config/sys-con/config.ini`, which holds the options and button remaps of wired controllers: skip that file if you want to keep yours. Your `/config/MissionControl/missioncontrol.ini` is not touched.
+
+From v2.0.0 on, the app can install new versions by itself (*Updates*) and keeps all your settings.
+
+### Overlay (optional)
+
+The overlay needs an overlay loader and menu, which are not included. [Ultrahand Overlay](https://github.com/ppkantorski/Ultrahand-Overlay#installation) has both. Then open its menu during a game and choose **Controller Manager**.
 
 ## Using it
 
@@ -33,21 +48,28 @@ If you already use Mission Control or sys-con, this package replaces them. It al
 
 **Wired:** plug the controller into the dock, or into the console with a USB-C OTG adapter. Xbox pads can take about a minute to appear in the dock.
 
-### App options
+### The app
 
-| Option | Effect |
+It works with buttons and touch. The language is English by default; Italian is in *Settings*.
+
+| Page | What you can do |
 |---|---|
-| Test controllers | Shows the buttons and sticks of every connected controller live. Hold **+** and **-** together to go back |
-| Read the Bluetooth log / Read the USB log | Shows the module logs on screen |
-| Pro Controller Wired Communication | Same as the setting in System Settings |
-| Wired Switch pads handled by sys-con | OFF: the console handles devices with a Nintendo USB ID. ON: sys-con does. Try it if a wired Switch pad connects but its buttons do nothing |
-| USB controller rumble | Turns on rumble for wired pads. Off by default for compatibility |
-| Bluetooth log | Turns the Mission Control log on or off |
-| Modules | Chooses whether each module starts with the console |
+| Status | See if your firmware is supported and if the modules are running, choose which ones start with the console, change *Pro Controller Wired Communication* |
+| Controllers | Pair controllers, see how they are connected and their battery level |
+| Controller test | Check buttons, sticks, stick drift, motion and rumble. Hold **+** and **-** to go back |
+| Bluetooth | Rumble, motion, trigger threshold, light bar brightness and the other Mission Control options |
+| Wired (USB) | Remap buttons for each controller model, turn on rumble, let sys-con handle wired Switch pads |
+| Logs and report | Read the logs, or save everything in one file to attach to an issue |
+| Backups | Save and restore the settings of both modules, the remaps and the app |
+| Updates | Download and install new releases from GitHub |
 
-Restart the console when the app asks for it.
+Restart the console when the app asks for it. Button remaps only need the controller to be unplugged and reconnected.
 
-USB buttons can be remapped in `/config/sys-con/config.ini`. Bluetooth settings go in `/config/MissionControl/missioncontrol.ini`: copy the `.template` file next to it to start.
+**Remapping** swaps two buttons, so no function is ever lost. It only applies to controllers handled by sys-con; for Bluetooth controllers use the console's own button mapping in System Settings.
+
+**Updates** come only from this repository's releases, not pre-releases. The app checks the download against the checksum published by GitHub, unpacks it completely before it touches the installed files, and puts the previous version back if something goes wrong.
+
+**Reports** contain your firmware version, options and logs. The custom Bluetooth address is left out, but read the file before you post it.
 
 ## What is different from the originals
 
@@ -69,7 +91,8 @@ USB buttons can be remapped in `/config/sys-con/config.ini`. Bluetooth settings 
 
 - Bluetooth LE controllers are not supported wirelessly. This includes Xbox Series pads and Xbox One pads with firmware 5.x. They may work wired.
 - Controllers with their own proprietary protocol need specific support.
-- The app cannot remap USB buttons yet.
+- Remapping covers buttons, not stick directions.
+- Battery levels are approximate: the console reports them in steps of 25%.
 
 ## Troubleshooting
 
@@ -83,10 +106,7 @@ Turn it off, open the SD card on a PC (or use USB mode in Hekate), and:
 
 ### Reporting a controller that does not work
 
-[Open an issue](https://github.com/anto-scar/MissionControl-USB/issues) with the controller model, how it was connected, your firmware and Atmosphère versions, and these logs:
-
-- `/config/MissionControl/log.txt` (copy it before restarting, because it is recreated on every boot)
-- `/config/sys-con/log.txt`
+[Open an issue](https://github.com/anto-scar/MissionControl-USB/issues) with the controller model, how it was connected, and the file made by *Logs and report > Export a report* (saved in `/config/controller-manager/reports`). Export it before restarting the console, because the Bluetooth log is recreated on every boot.
 
 ## Building from source
 
@@ -97,11 +117,12 @@ Turn it off, open the SD card on a PC (or use USB mode in Hekate), and:
 | `mc_mitm` | ndeadly/MissionControl | [`ae377e6`](https://github.com/ndeadly/MissionControl/tree/ae377e662e4801b4c363a3fd696f23f7958c8ff1) |
 | `sys-con` | o0Zz/sys-con | [`9d17be1`](https://github.com/o0Zz/sys-con/tree/9d17be1d472bc7038b63ceb5b92e84ece4b11f58) |
 
-Install [devkitPro](https://devkitpro.org/wiki/Getting_Started) with the `switch-dev` group, then run from this repository:
+Install [devkitPro](https://devkitpro.org/wiki/Getting_Started) with the `switch-dev` group and the `switch-curl` and `switch-zlib` packages, then run from this repository:
 
 ```bash
-# App
+# App and overlay
 make -C app
+make -C overlay
 
 # Bluetooth module
 git clone https://github.com/ndeadly/MissionControl.git build-mc
@@ -118,13 +139,18 @@ cp -r sys-con/. build-sys-con/
 make -C build-sys-con dist
 ```
 
-The release zip holds the output of the two modules plus `app/controller-manager.nro` in `/switch`. The `sys-con.nro` companion app is left out.
+`python tools/make_package.py <modules>` puts everything in one zip. `<modules>` is an earlier release zip, or a folder with the output of both `make dist` merged together. The `sys-con.nro` companion app is left out.
+
+`make -C app/tests` runs the PC tests: settings, remapping, backups, report, and installing the package in a temporary folder. It needs g++ and zlib. `python tools/make_logo.py` redraws the logo.
 
 ## Credits and licenses
 
 - **[ndeadly](https://github.com/ndeadly)** and contributors for Mission Control: GPL-2.0, see [`mc_mitm/LICENSE`](mc_mitm/LICENSE)
 - **[o0Zz](https://github.com/o0Zz)**, cathery and contributors for sys-con: GPL-3.0, see [`sys-con/LICENSE`](sys-con/LICENSE)
-- Controller Manager: GPL-3.0, see [`app/LICENSE`](app/LICENSE)
+- **[WerWolv](https://github.com/WerWolv)** for libtesla, used by the overlay: GPL-2.0 or later, see [`LICENSE`](overlay/third_party/libtesla/LICENSE)
+- **[Sean Barrett](https://github.com/nothings)** for stb_truetype: MIT or public domain, see the end of [`stb_truetype.h`](third_party/stb/stb_truetype.h)
+- curl and zlib, used by the app: see [`curl-LICENSE.txt`](third_party/curl-LICENSE.txt) and [`zlib-LICENSE.txt`](third_party/zlib-LICENSE.txt)
+- Controller Manager, app and overlay: GPL-3.0, see [`app/LICENSE`](app/LICENSE)
 
 The two modules are separate programs, each under its own license. They were modified in December 2026; the changes are listed above.
 

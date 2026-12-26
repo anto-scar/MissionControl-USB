@@ -1,4 +1,5 @@
-# Builds controller-manager.nro. Requires devkitA64, libnx and switch-tools (pacman group: switch-dev).
+# Builds controller-manager.nro.
+# Requires devkitA64, libnx and switch-tools (pacman group: switch-dev), plus switch-curl and switch-zlib.
 ifeq ($(strip $(DEVKITPRO)),)
 $(error "Please set DEVKITPRO in your environment. export DEVKITPRO=<path to>/devkitpro")
 endif
@@ -8,33 +9,38 @@ include $(DEVKITPRO)/libnx/switch_rules
 TARGET      := controller-manager
 APP_TITLE   := Controller Manager
 APP_AUTHOR  := anto-scar
-APP_VERSION := 1.0.0
+APP_VERSION := $(shell cat ../VERSION)
 BUILD       := build
 
+PORTLIBS := $(DEVKITPRO)/portlibs/switch
 ARCH     := -march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE
-CXXFLAGS := -std=gnu++20 -g -Wall -Wextra -O2 -ffunction-sections -fdata-sections \
-            -fno-rtti -fno-exceptions $(ARCH) -D__SWITCH__ -isystem $(LIBNX)/include
+CXXFLAGS := -std=gnu++20 -g -Wall -Wextra -Wno-missing-field-initializers -O2 -ffunction-sections -fdata-sections \
+            -fno-rtti -fno-exceptions $(ARCH) -D__SWITCH__ -DAPP_VERSION='"$(APP_VERSION)"' \
+            -isystem $(LIBNX)/include -isystem $(PORTLIBS)/include
 LDFLAGS  := -specs=$(LIBNX)/switch.specs -g $(ARCH) -Wl,--gc-sections
-OBJECTS  := $(patsubst source/%.cpp,$(BUILD)/%.o,$(wildcard source/*.cpp))
+LIBS     := -L$(PORTLIBS)/lib -L$(LIBNX)/lib -lcurl -lz -lnx
+SOURCES  := $(wildcard source/*.cpp source/*/*.cpp)
+OBJECTS  := $(patsubst source/%.cpp,$(BUILD)/%.o,$(SOURCES))
 
 .PHONY: all clean
 
 all: $(TARGET).nro
 
-$(TARGET).nro: $(BUILD)/$(TARGET).elf $(BUILD)/$(TARGET).nacp
-	elf2nro $< $@ --icon=$(LIBNX)/default_icon.jpg --nacp=$(BUILD)/$(TARGET).nacp
+$(TARGET).nro: $(BUILD)/$(TARGET).elf $(BUILD)/$(TARGET).nacp icon.jpg
+	elf2nro $< $@ --icon=icon.jpg --nacp=$(BUILD)/$(TARGET).nacp
 
-$(BUILD)/$(TARGET).nacp: Makefile | $(BUILD)
+$(BUILD)/$(TARGET).nacp: Makefile ../VERSION
+	@mkdir -p $(dir $@)
 	nacptool --create "$(APP_TITLE)" "$(APP_AUTHOR)" "$(APP_VERSION)" $@
 
 $(BUILD)/$(TARGET).elf: $(OBJECTS)
-	$(CXX) $(LDFLAGS) $^ -L$(LIBNX)/lib -lnx -o $@
+	$(CXX) $(LDFLAGS) $^ $(LIBS) -o $@
 
-$(BUILD)/%.o: source/%.cpp Makefile | $(BUILD)
-	$(CXX) $(CXXFLAGS) -c $< -o $@
-
-$(BUILD):
-	mkdir -p $@
+$(BUILD)/%.o: source/%.cpp Makefile ../VERSION
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
 
 clean:
 	rm -rf $(BUILD) $(TARGET).nro
+
+-include $(OBJECTS:.o=.d)
