@@ -8,8 +8,8 @@ One SD card package that brings **Bluetooth and wired controllers** to a Nintend
 | **sys-con** (background module) | Wired USB controllers | [o0Zz/sys-con](https://github.com/o0Zz/sys-con) |
 | **Controller Manager** (`.nro` app) | Pairing, button test, logs, options, turning modules on and off | Written for this package |
 
-> [!WARNING]
-> This is an early, unofficial build. It compiles and the USB module passes its unit tests, but **it has not been confirmed on a real console yet**. Back up your SD card first and keep the [recovery steps](#if-the-console-does-not-boot) at hand. Please report problems here, not to the original projects.
+> [!NOTE]
+> Tested and working on a real console. This is an unofficial build and not every controller model has been tried, so back up your SD card first and keep the [recovery steps](#if-the-console-does-not-boot) at hand. Please report problems here, not to the original projects.
 
 ## Requirements
 
