@@ -18,7 +18,7 @@ One SD card package that brings **Bluetooth and wired controllers** to a Nintend
 | ![Status](assets/status.png) | ![Button remapping](assets/remap.png) |
 
 > [!NOTE]
-> The two background modules are the same as in v1.0.0, which is tested and working on a real console. The new app and overlay of v2.0.0 have been tested on a PC but **not on a console yet**. This is an unofficial build, so back up your SD card first and keep the [recovery steps](#if-the-console-does-not-boot) at hand. Please report problems here, not to the original projects.
+> Tested and working on a real console. This is an unofficial build and not every controller model has been tried, so back up your SD card first and keep the [recovery steps](#if-the-console-does-not-boot) at hand. Please report problems here, not to the original projects.
 
 ## Requirements
 
@@ -29,7 +29,7 @@ One SD card package that brings **Bluetooth and wired controllers** to a Nintend
 ## Installation
 
 1. Back up the `atmosphere` and `config` folders of your SD card.
-2. Download `MissionControl-USB-v2.0.0.zip` from the [releases page](https://github.com/anto-scar/MissionControl-USB/releases).
+2. Download `MissionControl-USB-v2.0.0.zip` from the [latest release](https://github.com/anto-scar/MissionControl-USB/releases/latest).
 3. Extract it to the **root of the SD card**. Merge the folders and overwrite files when asked.
 4. Restart the console.
 5. Open **Controller Manager** from the Homebrew Menu.
