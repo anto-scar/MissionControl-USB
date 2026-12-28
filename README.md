@@ -1,6 +1,6 @@
 <img src="assets/logo.png" width="128" align="right" alt="JoyNexus logo">
 
-# MissionControl-USB
+# JoyNexus
 
 One SD card package that brings **Bluetooth and wired controllers** to a Nintendo Switch running Atmosphère. It combines modified versions of two existing projects with an app and an in-game overlay to manage both:
 
@@ -29,14 +29,14 @@ One SD card package that brings **Bluetooth and wired controllers** to a Nintend
 ## Installation
 
 1. Back up the `atmosphere` and `config` folders of your SD card.
-2. Download `MissionControl-USB-v2.1.0.zip` from the [latest release](https://github.com/anto-scar/MissionControl-USB/releases/latest).
+2. Download `MissionControl-USB-v2.1.0.zip` from the [latest release](https://github.com/anto-scar/JoyNexus/releases/latest).
 3. Extract it to the **root of the SD card**. Merge the folders and overwrite files when asked.
 4. Restart the console.
 5. Open **JoyNexus** from the Homebrew Menu.
 
 If you already use Mission Control or sys-con, this package replaces them. Extracting it also overwrites `/config/sys-con/config.ini`, which holds the options and button remaps of wired controllers: skip that file if you want to keep yours. Your `/config/MissionControl/missioncontrol.ini` is not touched.
 
-From v2.0.0 on, the app can install new versions by itself (*Updates*) and keeps all your settings.
+The app can install new versions by itself (*Updates*) and keeps all your settings. This repository used to be called MissionControl-USB, and v2.0.0 and v2.1.0 only accept updates from that name: from those versions, install the next one by hand as above.
 
 ### Overlay (optional)
 
@@ -117,7 +117,7 @@ Turn it off, open the SD card on a PC (or use USB mode in Hekate), and:
 
 ### Reporting a controller that does not work
 
-[Open an issue](https://github.com/anto-scar/MissionControl-USB/issues) with the controller model, how it was connected, and the file made by *Logs and report > Export a report* (saved in `/config/controller-manager/reports`). Export it before restarting the console, because the Bluetooth log is recreated on every boot.
+[Open an issue](https://github.com/anto-scar/JoyNexus/issues) with the controller model, how it was connected, and the file made by *Logs and report > Export a report* (saved in `/config/controller-manager/reports`). Export it before restarting the console, because the Bluetooth log is recreated on every boot.
 
 ## Building from source
 
