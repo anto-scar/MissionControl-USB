@@ -6,3 +6,10 @@ build-sys-con/
 app/tests/build/
 overlay/build/
 *.ovl
+
+# Local files that must stay off GitHub
+backup-SD/
+ANALISI.md
+MissionControl-USB-v*/
+JoyNexus-v*/
+__pycache__/
