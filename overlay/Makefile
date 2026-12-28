@@ -5,8 +5,9 @@ endif
 
 include $(DEVKITPRO)/libnx/switch_rules
 
+# The file name stays the one of v2.0.0, whose updater only accepts that
 TARGET      := controller-manager
-APP_TITLE   := Controller Manager
+APP_TITLE   := JoyNexus
 APP_AUTHOR  := anto-scar
 APP_VERSION := $(shell cat ../VERSION)
 BUILD       := build

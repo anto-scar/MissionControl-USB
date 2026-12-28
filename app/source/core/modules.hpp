@@ -19,5 +19,5 @@ struct Module {
     }
 };
 
-constexpr Module BluetoothModule{Text::BluetoothModule, paths::BluetoothModule, 0x010000000000bd00ULL};
-constexpr Module UsbModule{Text::UsbModule, paths::UsbModule, 0x690000000000000DULL};
+inline constexpr Module BluetoothModule{Text::BluetoothModule, paths::BluetoothModule, 0x010000000000bd00ULL};
+inline constexpr Module UsbModule{Text::UsbModule, paths::UsbModule, 0x690000000000000DULL};

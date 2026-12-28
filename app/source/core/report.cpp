@@ -15,7 +15,7 @@ std::string VersionText(const Version &version) { return version == Version{} ? 
 std::string ModuleText(const Module &module) {
     if (!module.IsInstalled())
         return "not installed";
-    return std::string(platform::IsModuleRunning(module.programId) ? "running" : "stopped") + ", starts with the console: " + (module.IsEnabled() ? "yes" : "no");
+    return std::string(platform::IsModuleRunning(module) ? "running" : "stopped") + ", starts with the console: " + (module.IsEnabled() ? "yes" : "no");
 }
 
 // Active options only. The Bluetooth address is left out because reports end up in public issues.

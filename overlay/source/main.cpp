@@ -9,7 +9,7 @@
 #include <vector>
 
 #include "../../app/source/core/ini.hpp"
-#include "../../app/source/core/modules.hpp"
+#include "../../app/source/core/live_switch.hpp"
 #include "../../app/source/core/pads_switch.hpp"
 #include "../../app/source/core/strings.hpp"
 
@@ -43,25 +43,39 @@ const char *LinkName(platform::PadLink link) {
 class MainGui : public tsl::Gui {
 public:
     tsl::elm::Element *createUI() override {
-        auto *frame = new tsl::elm::OverlayFrame("Controller Manager", APP_VERSION);
+        auto *frame = new tsl::elm::OverlayFrame("JoyNexus", APP_VERSION);
         auto *list = new tsl::elm::List();
 
         list->addItem(new tsl::elm::CategoryHeader(Tr(Text::Connected)));
         m_pads = ReadPads();
         list->addItem(new tsl::elm::CustomDrawer([this](tsl::gfx::Renderer *renderer, s32 x, s32 y, s32 w, s32) { DrawPads(renderer, x, y, w); }), PadRows * PadRowHeight + 16);
 
-        list->addItem(new tsl::elm::CategoryHeader(Tr(Text::ConsoleOptions)));
+        list->addItem(new tsl::elm::CategoryHeader(Tr(Text::ActiveNow)));
+        WithSdCard([&] {
+            for (const Module *module : {&BluetoothModule, &UsbModule}) {
+                bool paused = false;
+                if (live::GetModulePaused(*module, &paused))
+                    AddToggle(list, Tr(module->name), !paused, [module](bool on) {
+                        bool ok = false;
+                        WithSdCard([&] { ok = live::SetModulePaused(*module, !on); });
+                        return ok;
+                    });
+            }
+        });
         bool wired = false;
         if (R_SUCCEEDED(setsysGetUsbFullKeyEnableFlag(&wired)))
             AddToggle(list, Tr(Text::Wired), wired, [](bool on) { return R_SUCCEEDED(setsysSetUsbFullKeyEnableFlag(on)); });
 
-        // These are read by the modules when the console starts
-        list->addItem(new tsl::elm::CategoryHeader(Tr(Text::RebootNeeded)));
         WithSdCard([&] {
+            // An older Mission Control reads these only when the console starts
+            list->addItem(new tsl::elm::CategoryHeader(Tr(live::ReloadBluetooth() ? Text::AfterReconnect : Text::AfterRestart)));
             AddIniToggle(list, std::string("Bluetooth: ") + Tr(Text::Rumble), paths::BluetoothConfig, "general", "enable_rumble", "true", "true", "false");
             AddIniToggle(list, std::string("Bluetooth: ") + Tr(Text::MotionControls), paths::BluetoothConfig, "general", "enable_motion", "true", "true", "false");
+
+            list->addItem(new tsl::elm::CategoryHeader(Tr(Text::AfterRestart)));
             if (files::Exists(paths::UsbConfig))
                 AddIniToggle(list, std::string("USB: ") + Tr(Text::Rumble), paths::UsbConfig, "global", "mode", "hiddbg", "mitm", "hiddbg");
+            list->addItem(new tsl::elm::CategoryHeader(Tr(Text::StartsWithConsole)));
             for (const Module *module : {&BluetoothModule, &UsbModule})
                 if (module->IsInstalled())
                     AddToggle(list, Tr(module->name), module->IsEnabled(), [module](bool on) {
@@ -99,6 +113,8 @@ private:
         AddToggle(list, title, on, [=](bool state) {
             bool ok = false;
             WithSdCard([&] { ok = SetIni(path, section, key, state ? onValue : offValue); });
+            if (ok && path == paths::BluetoothConfig)
+                live::ReloadBluetooth();
             return ok;
         });
     }
@@ -127,7 +143,11 @@ private:
 
 class ManagerOverlay : public tsl::Overlay {
 public:
-    void initServices() override { WithSdCard([] { LoadLanguage(); }); }
+    void initServices() override {
+        pmdmntInitialize();
+        WithSdCard([] { LoadLanguage(); });
+    }
+    void exitServices() override { pmdmntExit(); }
     std::unique_ptr<tsl::Gui> loadInitialGui() override { return initially<MainGui>(); }
 };
 

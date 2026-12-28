@@ -4,6 +4,7 @@ namespace paths {
 constexpr const char *BluetoothConfig = "/config/MissionControl/missioncontrol.ini";
 constexpr const char *BluetoothLog = "/config/MissionControl/log.txt";
 constexpr const char *UsbConfig = "/config/sys-con/config.ini";
+constexpr const char *UsbPause = "/config/sys-con/pause"; // sys-con lets go of every controller while it exists
 constexpr const char *UsbLog = "/config/sys-con/log.txt";
 constexpr const char *Data = "/config/controller-manager";
 constexpr const char *Settings = "/config/controller-manager/settings.ini";

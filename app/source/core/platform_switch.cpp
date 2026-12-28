@@ -8,6 +8,7 @@
 #include <ctime>
 
 #include "../ui/canvas.hpp"
+#include "live_switch.hpp"
 #include "pads_switch.hpp"
 
 namespace platform {
@@ -242,10 +243,10 @@ Version AtmosphereVersion() {
     return version;
 }
 
-bool IsModuleRunning(uint64_t programId) {
-    u64 pid = 0;
-    return R_SUCCEEDED(pmdmntGetProcessId(&pid, programId));
-}
+bool IsModuleRunning(const Module &module) { return live::IsRunning(module); }
+bool GetModulePaused(const Module &module, bool *paused) { return live::GetModulePaused(module, paused); }
+bool SetModulePaused(const Module &module, bool paused) { return live::SetModulePaused(module, paused); }
+bool ReloadBluetooth() { return live::ReloadBluetooth(); }
 
 bool GetWired(bool *enabled) { return R_SUCCEEDED(setsysGetUsbFullKeyEnableFlag(enabled)); }
 bool SetWired(bool enabled) { return R_SUCCEEDED(setsysSetUsbFullKeyEnableFlag(enabled)); }
@@ -281,7 +282,7 @@ bool Download(const std::string &url, const std::function<bool(const char *, siz
     };
 
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
-    curl_easy_setopt(curl, CURLOPT_USERAGENT, "controller-manager/" APP_VERSION);
+    curl_easy_setopt(curl, CURLOPT_USERAGENT, "joynexus/" APP_VERSION);
     curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
     curl_easy_setopt(curl, CURLOPT_MAXREDIRS, 5L);
     curl_easy_setopt(curl, CURLOPT_PROTOCOLS, static_cast<long>(CURLPROTO_HTTPS));

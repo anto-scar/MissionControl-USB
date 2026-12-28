@@ -10,6 +10,9 @@ struct FakeConsole {
     std::map<int, platform::Motion> motion;
     Version firmware{23, 6, 0}, atmosphere{1, 12, 3};
     bool wired = false, modulesRunning = true, awake = false;
+    bool canPause = true; // False: modules from before v2.1.0
+    std::map<const Module *, bool> paused;
+    int bluetoothReloads = 0;
     std::map<int, bool> rumble;
     std::deque<platform::Input> inputs;
     std::map<std::string, std::string> web; // Address -> reply

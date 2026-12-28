@@ -28,6 +28,8 @@ namespace ams::mitm {
         /* Only touched by the worker thread. */
         constinit s64 g_log_offset = 0;
 
+        constinit bool g_log_started = false;
+
         Result AppendLine(const char *line) {
             const s64 size = std::strlen(line);
             R_SUCCEED_IF(g_log_offset + size > MaxLogSize);
@@ -45,9 +47,10 @@ namespace ams::mitm {
     }
 
     void InitializeLog() {
-        if (!GetGlobalConfig()->general.enable_logging) {
+        if (g_log_started || !GetGlobalConfig()->general.enable_logging) {
             return;
         }
+        g_log_started = true;
 
         async::TryQueueWork([]() -> Result {
             R_TRY(fs::EnsureDirectory("sdmc:/config/MissionControl"));

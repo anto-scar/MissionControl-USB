@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "modules.hpp"
 #include "version.hpp"
 
 namespace platform {
@@ -58,7 +59,10 @@ bool ShowPairing();
 
 Version FirmwareVersion();   // 0.0.0 when unknown
 Version AtmosphereVersion(); // 0.0.0 when unknown
-bool IsModuleRunning(uint64_t programId);
+bool IsModuleRunning(const Module &module);
+bool GetModulePaused(const Module &module, bool *paused); // False when it cannot be paused
+bool SetModulePaused(const Module &module, bool paused);
+bool ReloadBluetooth(); // Makes Mission Control read its options again. They apply to controllers connected from then on
 bool GetWired(bool *enabled);
 bool SetWired(bool enabled);
 

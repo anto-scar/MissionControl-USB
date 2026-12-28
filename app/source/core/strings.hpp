@@ -42,7 +42,17 @@ enum class Language { English, Italian };
     X(ModuleRunning, "Running", "In funzione") \
     X(ModuleStopped, "Stopped", "Fermo") \
     X(ModuleMissing, "Not installed", "Non installato") \
-    X(StartsWithConsole, "Starts with the console", "Si avvia con la console") \
+    X(ModulePaused, "Paused", "In pausa") \
+    X(BluetoothActiveHelp, "Off: disconnects controllers not made for the Switch", "No: scollega i controller non fatti per la Switch") \
+    X(UsbActiveHelp, "Off: lets go of all wired controllers", "No: lascia andare tutti i controller via cavo") \
+    X(ModuleOn, "On. Reconnect the controllers if they do not respond.", "Attivo. Ricollega i controller se non rispondono.") \
+    X(ModuleOff, "Paused until you turn it on again or restart.", "In pausa finché non lo riattivi o riavvii la console.") \
+    X(ModuleNoAnswer, "The module did not answer. Restart the console.", "Il modulo non risponde. Riavvia la console.") \
+    X(ActiveNow, "Active now", "Attivi adesso") \
+    X(StartsWithConsole, "Start with the console", "Avvio con la console") \
+    X(ReconnectToApply, "Saved. Reconnect the controller to apply.", "Salvato. Ricollega il controller per applicare.") \
+    X(AfterReconnect, "After reconnecting the controller", "Dopo aver ricollegato il controller") \
+    X(AfterRestart, "After restarting the console", "Dopo il riavvio della console") \
     X(Modules, "Modules", "Moduli") \
     X(ConsoleOptions, "Console", "Console") \
     X(Wired, "Pro Controller Wired Communication", "Comunicazione via cavo del Pro Controller") \
@@ -149,7 +159,7 @@ enum class Language { English, Italian };
     X(UpdateCancelled, "Cancelled. Nothing was changed.", "Annullato. Non è cambiato nulla.") \
     X(LanguageOption, "Language", "Lingua") \
     X(OverlayTitle, "In-game overlay", "Overlay in gioco") \
-    X(OverlayReady, "Ready. Open your overlay menu in a game and choose Controller Manager.", "Pronto. In gioco apri il menu degli overlay e scegli Controller Manager.") \
+    X(OverlayReady, "Ready. Open your overlay menu in a game and choose JoyNexus.", "Pronto. In gioco apri il menu degli overlay e scegli JoyNexus.") \
     X(OverlayMissing, "Needs an overlay loader, such as Ultrahand Overlay. See the README.", "Serve un caricatore di overlay, come Ultrahand Overlay. Vedi il README.") \
     X(About, "About", "Informazioni") \
     X(AboutText, "Based on Mission Control by ndeadly and sys-con by o0Zz", "Basato su Mission Control di ndeadly e sys-con di o0Zz")

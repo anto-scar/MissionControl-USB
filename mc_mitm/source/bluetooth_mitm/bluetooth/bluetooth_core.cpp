@@ -153,7 +153,8 @@ namespace ams::bluetooth::core {
         *type = g_current_event_type;
         std::memcpy(buffer, &g_event_info, size);
 
-        if (program_id == ncm::SystemProgramId::Btm) {
+        // While paused, the console sees the real names and does not pair controllers made for other systems
+        if ((program_id == ncm::SystemProgramId::Btm) && !controller::IsPaused()) {
             auto event_info = reinterpret_cast<bluetooth::EventInfo *>(buffer);
 
             if (hos::GetVersion() < hos::Version_12_0_0) {

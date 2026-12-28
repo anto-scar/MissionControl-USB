@@ -12,10 +12,12 @@ using namespace theme;
 namespace {
 
 void SaveOption(const char *path, const char *section, const char *key, const std::string &value) {
-    if (SetIni(path, section, key, value))
-        app::NeedsReboot();
-    else
+    if (!SetIni(path, section, key, value))
         app::Toast(Tr(Text::SdError), app::Tone::Bad);
+    else if (path == paths::BluetoothConfig && platform::ReloadBluetooth())
+        app::Toast(Tr(Text::ReconnectToApply), app::Tone::Good);
+    else
+        app::NeedsReboot();
 }
 
 // ---------------------------------------------------------------- Mission Control

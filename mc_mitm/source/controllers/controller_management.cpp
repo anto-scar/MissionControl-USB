@@ -43,6 +43,7 @@ namespace ams::controller {
 
         constinit os::SdkMutex g_controller_lock;
         std::vector<std::shared_ptr<SwitchController>> g_controllers;
+        constinit std::atomic<bool> g_paused = false;
 
     }
 
@@ -231,6 +232,36 @@ namespace ams::controller {
         return false;
     }
 
+    void SetPaused(bool paused) {
+        if (g_paused.exchange(paused) == paused) {
+            return;
+        }
+        mitm::Log(paused ? "paused" : "resumed");
+
+        if (!paused) {
+            return;
+        }
+
+        /* The lock can't be held while disconnecting, because the event thread needs it to remove the handlers. */
+        std::vector<bluetooth::Address> addresses;
+        {
+            std::scoped_lock lk(g_controller_lock);
+            for (const auto &controller : g_controllers) {
+                if (!controller->IsOfficialController()) {
+                    addresses.push_back(controller->Address());
+                }
+            }
+        }
+
+        for (const auto &address : addresses) {
+            btdrvCloseHidConnection(address);
+        }
+    }
+
+    bool IsPaused() {
+        return g_paused;
+    }
+
     void AttachHandler(bluetooth::Address address) {
         bluetooth::DevicesSettings device_settings;
         R_ABORT_UNLESS(btdrvGetPairedDeviceInfo(address, &device_settings));
@@ -338,6 +369,9 @@ namespace ams::controller {
             mitm::Log("[%04x:%04x] initialisation failed, disconnecting", id.vid, id.pid);
 
             // Try to disconnect the controller
+            btdrvCloseHidConnection(controller->Address());
+        } else if (g_paused && !controller->IsOfficialController()) {
+            mitm::Log("[%04x:%04x] paused, disconnecting", id.vid, id.pid);
             btdrvCloseHidConnection(controller->Address());
         }
     }

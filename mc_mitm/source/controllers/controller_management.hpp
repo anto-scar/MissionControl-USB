@@ -87,6 +87,10 @@ namespace ams::controller {
     bool IsAllowedDeviceClass(const bluetooth::DeviceClass *cod);
     bool IsOfficialSwitchControllerName(const std::string& name);
 
+    /* While paused, only controllers made for the Switch can stay connected. A restart always ends the pause. */
+    void SetPaused(bool paused);
+    bool IsPaused();
+
     void AttachHandler(bluetooth::Address address);
     void RemoveHandler(bluetooth::Address address);
     std::shared_ptr<SwitchController> LocateHandler(bluetooth::Address address);

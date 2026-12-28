@@ -24,7 +24,7 @@ namespace ams::mitm {
 
         constinit SetLanguage g_system_language;
 
-        constinit MissionControlConfig g_global_config = {
+        constexpr MissionControlConfig DefaultConfig = {
             .general = {
                 .enable_rumble = true,
                 .enable_motion = true,
@@ -43,6 +43,8 @@ namespace ams::mitm {
                 .dualsense_adaptive_trigger_travel = 0
             }
         };
+
+        constinit MissionControlConfig g_global_config = DefaultConfig;
 
         void ParseBoolean(const char *value, bool *out) {
             if (strcasecmp(value, "true") == 0)
@@ -127,7 +129,7 @@ namespace ams::mitm {
             return 1;
         }
 
-        void ParseIniConfiguration() {
+        void ParseIniConfiguration(MissionControlConfig *config) {
             fs::FileHandle file;
             {
                 if (R_FAILED(fs::OpenFile(std::addressof(file), config_file_location, fs::OpenMode_Read))) {
@@ -136,7 +138,7 @@ namespace ams::mitm {
             }
             ON_SCOPE_EXIT { fs::CloseFile(file); };
 
-            util::ini::ParseFile(file, &g_global_config, ConfigIniHandler);
+            util::ini::ParseFile(file, config, ConfigIniHandler);
         }
 
         void ReadSystemLanguage() {
@@ -150,8 +152,18 @@ namespace ams::mitm {
     }
 
     void LoadConfiguration() {
-        ParseIniConfiguration();
+        ParseIniConfiguration(&g_global_config);
         ReadSystemLanguage();
+    }
+
+    void ReloadConfiguration() {
+        // Options missing from the file go back to their defaults, as they would after a restart
+        MissionControlConfig config = DefaultConfig;
+        ParseIniConfiguration(&config);
+
+        // The adapter name and address are only applied while bluetooth starts
+        g_global_config.general = config.general;
+        g_global_config.misc    = config.misc;
     }
 
     MissionControlConfig *GetGlobalConfig() {

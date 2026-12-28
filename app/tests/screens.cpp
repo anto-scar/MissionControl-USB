@@ -35,6 +35,14 @@ static void Shot(const std::string &name) {
     SavePicture(g_output + "/" + name + ".ppm");
 }
 
+int g_failed = 0;
+void Expect(bool ok, const char *what) {
+    if (!ok) {
+        printf("FAILED: %s\n", what);
+        g_failed = 1;
+    }
+}
+
 int main(int argc, char **argv) {
     if (argc < 4)
         return 2;
@@ -50,6 +58,14 @@ int main(int argc, char **argv) {
     SaveLanguage(std::string(argv[3]) == "it" ? Language::Italian : Language::English);
 
     Shot("1-status");
+    Press(A);
+    Press(Down);
+    Press(A); // Pause sys-con
+    Shot("1b-paused");
+    Expect(g_console.paused[&UsbModule] && !g_console.paused[&BluetoothModule], "only sys-con is paused");
+    Press(A);
+    Expect(!g_console.paused[&UsbModule], "sys-con is active again");
+    Press(B);
     Press(Down);
     Press(A);
     Shot("2-controllers");
@@ -75,6 +91,7 @@ int main(int argc, char **argv) {
     Press(Down, 3);
     Press(Right, 3);
     Shot("4-bluetooth");
+    Expect(g_console.bluetoothReloads == 3, "every changed Bluetooth option is applied at once");
     Press(B);
     Press(Down);
     Press(A);
@@ -121,5 +138,5 @@ int main(int argc, char **argv) {
     g_console.firmware = {24, 0, 0};
     Touch(120, 88 + 20);
     Shot("10-new-firmware");
-    return 0;
+    return g_failed;
 }

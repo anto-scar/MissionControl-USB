@@ -42,7 +42,10 @@ void StopSensors() {}
 bool ShowPairing() { return false; }
 Version FirmwareVersion() { return g_console.firmware; }
 Version AtmosphereVersion() { return g_console.atmosphere; }
-bool IsModuleRunning(uint64_t) { return g_console.modulesRunning; }
+bool IsModuleRunning(const Module &) { return g_console.modulesRunning; }
+bool GetModulePaused(const Module &module, bool *paused) { return *paused = g_console.paused[&module], g_console.canPause; }
+bool SetModulePaused(const Module &module, bool paused) { return g_console.paused[&module] = paused, g_console.canPause; }
+bool ReloadBluetooth() { return g_console.bluetoothReloads++, g_console.canPause; }
 bool GetWired(bool *enabled) { return *enabled = g_console.wired, true; }
 bool SetWired(bool enabled) { return g_console.wired = enabled, true; }
 bool Download(const std::string &url, const std::function<bool(const char *, size_t)> &onData, const std::function<bool()> &onIdle) {

@@ -45,6 +45,7 @@ namespace ams::mitm {
     };
 
     void LoadConfiguration();
+    void ReloadConfiguration();
     MissionControlConfig *GetGlobalConfig();
     SetLanguage GetSystemLanguage();
 

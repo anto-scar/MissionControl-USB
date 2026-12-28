@@ -1,4 +1,4 @@
-// Controller Manager: control app for Mission Control (Bluetooth) and sys-con (USB).
+// JoyNexus: control app for Mission Control (Bluetooth) and sys-con (USB).
 #include "core/files.hpp"
 #include "core/platform.hpp"
 #include "ui/app.hpp"

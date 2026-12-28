@@ -1,4 +1,4 @@
-<img src="assets/logo.png" width="128" align="right" alt="Controller Manager logo">
+<img src="assets/logo.png" width="128" align="right" alt="JoyNexus logo">
 
 # MissionControl-USB
 
@@ -8,8 +8,8 @@ One SD card package that brings **Bluetooth and wired controllers** to a Nintend
 |---|---|---|
 | **Mission Control** (background module) | Bluetooth controllers | [ndeadly/MissionControl](https://github.com/ndeadly/MissionControl) |
 | **sys-con** (background module) | Wired USB controllers | [o0Zz/sys-con](https://github.com/o0Zz/sys-con) |
-| **Controller Manager** (`.nro` app) | Pairing, controller test, button remapping, options, backups, updates | Written for this package |
-| **Controller Manager** (`.ovl` overlay, optional) | Battery levels and main options without leaving the game | Written for this package, with [libtesla](https://github.com/WerWolv/libtesla) |
+| **JoyNexus** (`.nro` app) | Pairing, controller test, button remapping, options, backups, updates | Written for this package |
+| **JoyNexus** (`.ovl` overlay, optional) | Battery levels and main options without leaving the game | Written for this package, with [libtesla](https://github.com/WerWolv/libtesla) |
 
 ![Controller test](assets/test.png)
 
@@ -29,10 +29,10 @@ One SD card package that brings **Bluetooth and wired controllers** to a Nintend
 ## Installation
 
 1. Back up the `atmosphere` and `config` folders of your SD card.
-2. Download `MissionControl-USB-v2.0.0.zip` from the [latest release](https://github.com/anto-scar/MissionControl-USB/releases/latest).
+2. Download `MissionControl-USB-v2.1.0.zip` from the [latest release](https://github.com/anto-scar/MissionControl-USB/releases/latest).
 3. Extract it to the **root of the SD card**. Merge the folders and overwrite files when asked.
 4. Restart the console.
-5. Open **Controller Manager** from the Homebrew Menu.
+5. Open **JoyNexus** from the Homebrew Menu.
 
 If you already use Mission Control or sys-con, this package replaces them. Extracting it also overwrites `/config/sys-con/config.ini`, which holds the options and button remaps of wired controllers: skip that file if you want to keep yours. Your `/config/MissionControl/missioncontrol.ini` is not touched.
 
@@ -40,7 +40,7 @@ From v2.0.0 on, the app can install new versions by itself (*Updates*) and keeps
 
 ### Overlay (optional)
 
-The overlay needs an overlay loader and menu, which are not included. [Ultrahand Overlay](https://github.com/ppkantorski/Ultrahand-Overlay#installation) has both. Then open its menu during a game and choose **Controller Manager**.
+The overlay needs an overlay loader and menu, which are not included. [Ultrahand Overlay](https://github.com/ppkantorski/Ultrahand-Overlay#installation) has both. Then open its menu during a game and choose **JoyNexus**.
 
 ## Using it
 
@@ -54,7 +54,7 @@ It works with buttons and touch. The language is English by default; Italian is 
 
 | Page | What you can do |
 |---|---|
-| Status | See if your firmware is supported and if the modules are running, choose which ones start with the console, change *Pro Controller Wired Communication* |
+| Status | See if your firmware is supported, turn Bluetooth and USB support on and off at once, choose which modules start with the console, change *Pro Controller Wired Communication* |
 | Controllers | Pair controllers, see how they are connected and their battery level |
 | Controller test | Check buttons, sticks, stick drift, motion and rumble. Hold **+** and **-** to go back |
 | Bluetooth | Rumble, motion, trigger threshold, light bar brightness and the other Mission Control options |
@@ -63,7 +63,16 @@ It works with buttons and touch. The language is English by default; Italian is 
 | Backups | Save and restore the settings of both modules, the remaps and the app |
 | Updates | Download and install new releases from GitHub |
 
-Restart the console when the app asks for it. Button remaps only need the controller to be unplugged and reconnected.
+**What needs a restart**, in the app and in the overlay:
+
+| Change | Applies |
+|---|---|
+| Mission Control on or off | At once. Off disconnects controllers not made for the Switch and keeps them away; Nintendo controllers keep working |
+| sys-con on or off | At once. Off lets go of all wired controllers. If one does not respond after turning it on again, reconnect it |
+| *Pro Controller Wired Communication*, button remaps, Bluetooth options | After reconnecting the controller |
+| USB rumble, wired Switch pads, which modules start with the console, updates | After restarting the console |
+
+Turning a module off this way only lasts until the console restarts, and the module keeps its memory in the meantime.
 
 **Remapping** swaps two buttons, so no function is ever lost. It only applies to controllers handled by sys-con; for Bluetooth controllers use the console's own button mapping in System Settings.
 
@@ -79,6 +88,7 @@ Restart the console when the app asks for it. Button remaps only need the contro
 - Buttons and sticks of the simple Switch report (`0x3F`) are decoded correctly. Before, buttons were ignored and sticks had the wrong scale.
 - A diagnostic log is written to `/config/MissionControl/log.txt` and recreated on every boot. Turn it off with `enable_logging=false`.
 - A USB error while pairing a DualShock 3 is logged instead of crashing the console.
+- Its `mc` service has three more commands: read the options again (1000), pause (1001) and tell if it is paused (1002).
 
 **sys-con**
 
@@ -86,6 +96,7 @@ Restart the console when the app asks for it. Button remaps only need the contro
 - Xbox One pads without a start-up sequence of their own also get two packets that many third-party models need.
 - If the ID of a pad says Xbox 360 but its USB interface is Xbox One, or the other way round, the interface wins.
 - It starts in `hiddbg` mode, the most compatible one. Rumble needs `mitm` mode, which the app can turn on.
+- It lets go of all controllers while the file `/config/sys-con/pause` exists. The file is deleted when the console starts.
 
 ## Known limits
 
@@ -117,7 +128,7 @@ Turn it off, open the SD card on a PC (or use USB mode in Hekate), and:
 | `mc_mitm` | ndeadly/MissionControl | [`ae377e6`](https://github.com/ndeadly/MissionControl/tree/ae377e662e4801b4c363a3fd696f23f7958c8ff1) |
 | `sys-con` | o0Zz/sys-con | [`9d17be1`](https://github.com/o0Zz/sys-con/tree/9d17be1d472bc7038b63ceb5b92e84ece4b11f58) |
 
-Install [devkitPro](https://devkitpro.org/wiki/Getting_Started) with the `switch-dev` group and the `switch-curl` and `switch-zlib` packages, then run from this repository:
+Install [devkitPro](https://devkitpro.org/wiki/Getting_Started) with the `switch-dev` group and the `switch-curl`, `switch-zlib` and `switch-libjpeg-turbo` packages. Mission Control also needs the libnx version in its `lib/libnx` submodule if yours is older. Then run from this repository:
 
 ```bash
 # App and overlay
@@ -150,7 +161,7 @@ make -C build-sys-con dist
 - **[WerWolv](https://github.com/WerWolv)** for libtesla, used by the overlay: GPL-2.0 or later, see [`LICENSE`](overlay/third_party/libtesla/LICENSE)
 - **[Sean Barrett](https://github.com/nothings)** for stb_truetype: MIT or public domain, see the end of [`stb_truetype.h`](third_party/stb/stb_truetype.h)
 - curl and zlib, used by the app: see [`curl-LICENSE.txt`](third_party/curl-LICENSE.txt) and [`zlib-LICENSE.txt`](third_party/zlib-LICENSE.txt)
-- Controller Manager, app and overlay: GPL-3.0, see [`app/LICENSE`](app/LICENSE)
+- JoyNexus, app and overlay: GPL-3.0, see [`app/LICENSE`](app/LICENSE)
 
 The two modules are separate programs, each under its own license. They were modified in December 2026; the changes are listed above.
 

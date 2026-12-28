@@ -166,8 +166,7 @@ void DrawDialog() {
 void DrawSidebar() {
     canvas::Rect(0, 0, SidebarWidth, canvas::Height, Sidebar);
     canvas::Image(20, 14, LogoSize, LogoSize, LogoPixels);
-    canvas::Print(82, 30, 21, "Controller", White);
-    canvas::Print(82, 54, 21, "Manager", Dim);
+    canvas::Print(82, 42, 26, "JoyNexus", White);
     for (int i = 0; i < pages::Count; i++) {
         const float y = HeaderHeight + 12 + i * ItemHeight;
         const bool selected = i == g.section;
