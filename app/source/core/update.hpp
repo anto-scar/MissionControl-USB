@@ -7,7 +7,7 @@
 
 namespace update {
 
-constexpr const char *LatestReleaseUrl = "https://api.github.com/repos/anto-scar/MissionControl-USB/releases/latest";
+constexpr const char *LatestReleaseUrl = "https://api.github.com/repos/anto-scar/JoyNexus/releases/latest";
 
 struct Release {
     std::string tag;

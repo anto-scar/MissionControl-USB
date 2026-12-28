@@ -15,7 +15,7 @@ namespace update {
 
 namespace {
 
-constexpr const char *UrlPrefix = "https://github.com/anto-scar/MissionControl-USB/releases/download/";
+constexpr const char *UrlPrefix = "https://github.com/anto-scar/JoyNexus/releases/download/";
 const std::string Staging = std::string(paths::Update) + "/new";
 const std::string Previous = std::string(paths::Update) + "/previous";
 const std::string Journal = std::string(paths::Update) + "/journal.txt";
@@ -78,7 +78,7 @@ Error ParseRelease(const std::string &text, Release *out) {
         const std::string &name = asset["name"].String();
         const std::string &url = asset["browser_download_url"].String();
         const std::string &digest = asset["digest"].String();
-        if (!StartsWith(name, "MissionControl-USB-") || !EndsWith(name, ".zip") || !StartsWith(url, UrlPrefix) || !StartsWith(digest, "sha256:"))
+        if (!StartsWith(name, "JoyNexus-") || !EndsWith(name, ".zip") || !StartsWith(url, UrlPrefix) || !StartsWith(digest, "sha256:"))
             continue;
         out->url = url;
         out->sha256 = Lower(digest.substr(7));

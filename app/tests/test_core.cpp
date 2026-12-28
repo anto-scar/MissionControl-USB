@@ -165,12 +165,12 @@ static void TestReport() {
 }
 
 static std::string ReleaseJson(const std::string &zip, const std::string &url) {
-    return R"({"tag_name":"v9.0.0","body":"notes","assets":[{"name":"notes.txt"},{"name":"MissionControl-USB-v9.0.0.zip","size":)" + std::to_string(zip.size()) +
+    return R"({"tag_name":"v9.0.0","body":"notes","assets":[{"name":"notes.txt"},{"name":"JoyNexus-v9.0.0.zip","size":)" + std::to_string(zip.size()) +
            R"(,"digest":"sha256:)" + Sha(zip) + R"(","browser_download_url":")" + url + "\"}]}";
 }
 
 static void TestUpdate(const std::string &package) {
-    const std::string url = "https://github.com/anto-scar/MissionControl-USB/releases/download/v9.0.0/MissionControl-USB-v9.0.0.zip";
+    const std::string url = "https://github.com/anto-scar/JoyNexus/releases/download/v9.0.0/JoyNexus-v9.0.0.zip";
     const auto quiet = [](int, int) {};
     update::Release release;
     CHECK(update::ParseRelease(ReleaseJson(package, url), &release) == update::Error::None && release.tag == "v9.0.0" && release.size == package.size());

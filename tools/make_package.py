@@ -30,7 +30,7 @@ def main():
     if missing:
         sys.exit(f"Missing from the modules: {', '.join(missing)}")
     files.update({name: path.read_bytes() for name, path in OURS.items()})
-    output = ROOT / f"MissionControl-USB-v{version}.zip"
+    output = ROOT / f"JoyNexus-v{version}.zip"
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as package:
         for name in sorted(files):
             package.writestr(name, files[name])

@@ -18,7 +18,7 @@ One SD card package that brings **Bluetooth and wired controllers** to a Nintend
 | ![Status](assets/status.png) | ![Button remapping](assets/remap.png) |
 
 > [!NOTE]
-> Tested and working on a real console. This is an unofficial build and not every controller model has been tried, so back up your SD card first and keep the [recovery steps](#if-the-console-does-not-boot) at hand. Please report problems here, not to the original projects.
+> v2.1.0 is tested and working on a real console; v2.1.1 only changes the address the app gets updates from, and was checked on a PC. This is an unofficial build and not every controller model has been tried, so back up your SD card first and keep the [recovery steps](#if-the-console-does-not-boot) at hand. Please report problems here, not to the original projects.
 
 ## Requirements
 
@@ -29,14 +29,14 @@ One SD card package that brings **Bluetooth and wired controllers** to a Nintend
 ## Installation
 
 1. Back up the `atmosphere` and `config` folders of your SD card.
-2. Download `MissionControl-USB-v2.1.0.zip` from the [latest release](https://github.com/anto-scar/JoyNexus/releases/latest).
+2. Download `JoyNexus-v2.1.1.zip` from the [latest release](https://github.com/anto-scar/JoyNexus/releases/latest).
 3. Extract it to the **root of the SD card**. Merge the folders and overwrite files when asked.
 4. Restart the console.
 5. Open **JoyNexus** from the Homebrew Menu.
 
 If you already use Mission Control or sys-con, this package replaces them. Extracting it also overwrites `/config/sys-con/config.ini`, which holds the options and button remaps of wired controllers: skip that file if you want to keep yours. Your `/config/MissionControl/missioncontrol.ini` is not touched.
 
-The app can install new versions by itself (*Updates*) and keeps all your settings. This repository used to be called MissionControl-USB, and v2.0.0 and v2.1.0 only accept updates from that name: from those versions, install the next one by hand as above.
+The app can install new versions by itself (*Updates*) and keeps all your settings. This repository used to be called MissionControl-USB, and v2.0.0 and v2.1.0 only accept updates from that name: from those versions, install v2.1.1 or later by hand once, as above.
 
 ### Overlay (optional)
 

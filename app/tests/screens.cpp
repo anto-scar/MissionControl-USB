@@ -125,8 +125,8 @@ int main(int argc, char **argv) {
     Shot("7-backup");
     Press(B, 2);
     Touch(120, 88 + 58 * 7 + 20);
-    g_console.web[update::LatestReleaseUrl] = R"({"tag_name":"v9.9.9","assets":[{"name":"MissionControl-USB-v9.9.9.zip","size":5,"digest":"sha256:00",)"
-        R"("browser_download_url":"https://github.com/anto-scar/MissionControl-USB/releases/download/v9.9.9/MissionControl-USB-v9.9.9.zip"}]})";
+    g_console.web[update::LatestReleaseUrl] = R"({"tag_name":"v9.9.9","assets":[{"name":"JoyNexus-v9.9.9.zip","size":5,"digest":"sha256:00",)"
+        R"("browser_download_url":"https://github.com/anto-scar/JoyNexus/releases/download/v9.9.9/JoyNexus-v9.9.9.zip"}]})";
     Press(Down);
     Press(A);
     Shot("8-update");

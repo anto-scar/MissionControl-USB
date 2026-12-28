@@ -69,7 +69,7 @@ const char *LinkText(platform::PadLink link) {
 } // namespace
 
 std::string Build() {
-    std::string text = "MissionControl-USB report\n\n";
+    std::string text = "JoyNexus report\n\n";
     text += "App: " APP_VERSION "\n";
     text += "Firmware: " + VersionText(platform::FirmwareVersion()) + "\n";
     text += "Atmosphere: " + VersionText(platform::AtmosphereVersion()) + "\n";

@@ -120,7 +120,7 @@ class SettingsPage : public ListPage {
         rows.push_back({.kind = Row::Kind::Header, .title = Tr(Text::OverlayTitle)});
         rows.push_back({.kind = Row::Kind::Note, .title = Tr(overlay ? Text::OverlayReady : Text::OverlayMissing), .accent = overlay ? Green : Amber});
         rows.push_back({.kind = Row::Kind::Header, .title = Tr(Text::About)});
-        rows.push_back({.kind = Row::Kind::Note, .title = std::string("JoyNexus " APP_VERSION "\n") + Tr(Text::AboutText) + "\ngithub.com/anto-scar/MissionControl-USB", .accent = Teal});
+        rows.push_back({.kind = Row::Kind::Note, .title = std::string("JoyNexus " APP_VERSION "\n") + Tr(Text::AboutText) + "\ngithub.com/anto-scar/JoyNexus", .accent = Teal});
         return rows;
     }
 };

@@ -1,6 +1,6 @@
 # PC tests: make -j8 -C app/tests   (needs g++ and zlib; PACKAGE is a release zip to install in a temporary folder)
 CXX      ?= g++
-PACKAGE  ?= ../../MissionControl-USB-v$(shell cat ../../VERSION).zip
+PACKAGE  ?= ../../JoyNexus-v$(shell cat ../../VERSION).zip
 OUT      ?= build
 CONFIG   := ../../sys-con/src/app/config.ini
 CXXFLAGS := -std=gnu++20 -g -O2 -Wall -Wextra -Wno-missing-field-initializers -DAPP_VERSION='"$(shell cat ../../VERSION)"'
